@@ -33,6 +33,17 @@
 .header > nav > ul {
   display: flex;
   gap: 20px;
+  align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   list-style: none;
+}
+
+.imageLink {
+  display: flex;
+}
+
+.imageLink:focus,
+.imageLink:hover {
+  filter: brightness(1.2)
 }

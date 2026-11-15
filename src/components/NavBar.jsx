@@ -14,6 +14,11 @@ export const NavBar = ({ children }) => {
           <li>
             <a href="/uk/report">Рапорт</a>
           </li>
+          <li>
+            <a href="/uk/sosem" className={s.imageLink}>
+              <img src="/sosemlogo.webp" alt="Sosem" height={20} />
+            </a>
+          </li>
         </ul>
       </nav>
       <div className={s.headerActions}>
