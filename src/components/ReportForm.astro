@@ -9,12 +9,12 @@ import "../css/reports.css";
   data-report-page
   data-locale={locale}
 >
-  <h1>{en ? "Submit a report" : "Надіслати рапорт"}</h1>
+  <h1>{en ? "Feedback" : "свясь вась \uF329"}</h1>
   <p class="intro">
     {
       en
-        ? "Tell the server team what happened. Only administrators can read your report."
-        : "Розкажіть команді сервера, що сталося. Ваш рапорт бачать лише адміністратори."
+        ? "Tell the server team what happened. Only administrators can read your form."
+        : "Розкажіть команді сервера, що сталося. Вашу форму бачать лише адміністратори."
     }
   </p>
   <div class="notice" data-access role="status">
@@ -31,15 +31,15 @@ import "../css/reports.css";
     ><p>
       {
         en
-          ? "Enable JavaScript to sign in and submit a report."
-          : "Увімкніть JavaScript, щоб увійти та надіслати рапорт."
+          ? "Enable JavaScript to sign in and submit a form."
+          : "Увімкніть JavaScript, щоб увійти та надіслати форму."
       }
     </p></noscript
   >
   <form data-report-form>
     <fieldset data-fields disabled>
-      <legend class="sr-only">{en ? "Report details" : "Дані рапорту"}</legend>
-      <label for="type">{en ? "Report type" : "Тип рапорту"}</label>
+      <legend class="sr-only">{en ? "Form details" : "Дані форми"}</legend>
+      <label for="type">{en ? "Form type" : "Тип форми"}</label>
       <select name="type" id="type" required>
         <option value="discord">Discord</option>
         <option value="minecraft">Minecraft</option>
@@ -84,7 +84,7 @@ import "../css/reports.css";
         }
       </p>
       <button class="action" type="submit" data-submit
-        >{en ? "Submit report" : "Надіслати рапорт"}</button
+        >{en ? "Submit form" : "Надіслати форму"}</button
       >
     </fieldset>
     <div class="notice" data-result role="status" aria-live="polite" hidden>
