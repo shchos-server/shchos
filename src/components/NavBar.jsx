@@ -12,13 +12,13 @@ export const NavBar = ({ children, locale = "uk" }) => {
       <nav>
         <ul>
           <li>
-            <a href={langPrefix + "/rules"}>{en ? "Rules" : "Правила"}</a>
+            <a href={langPrefix + "/rules"} className={s.link}>{en ? "Rules" : "Правила"}</a>
           </li>
           <li>
-            <a href={langPrefix + "/report"}>{en ? "Feedback" : "Зв'язатися"}</a>
+            <a href={langPrefix + "/report"} className={s.link}>{en ? "Feedback" : "Зв'язатися"}</a>
           </li>
           <li>
-            <a href={langPrefix + "/sosem"} className={s.imageLink}>
+            <a href={langPrefix + "/sosem"} className={`${s.link} ${s.imageLink}`}>
               <img src="/sosemlogo.webp" alt="Sosem" height={20} />
             </a>
           </li>
