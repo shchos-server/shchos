@@ -1,21 +1,24 @@
 import s from "./NavBar.module.css";
 
-export const NavBar = ({ children }) => {
+export const NavBar = ({ children, locale = "uk" }) => {
+  const en = locale === "en"
+  const langPrefix = en ? "/en" : "/uk";
+
   return (
     <header className={s.header}>
-      <a href="/uk">
+      <a href={langPrefix}>
         <h2>щось</h2>
       </a>
       <nav>
         <ul>
           <li>
-            <a href="/uk/rules">Правила</a>
+            <a href={langPrefix + "/rules"}>{en ? "Rules" : "Правила"}</a>
           </li>
           <li>
-            <a href="/uk/report">Рапорт</a>
+            <a href={langPrefix + "/report"}>{en ? "Feedback" : "Зв'язатися"}</a>
           </li>
           <li>
-            <a href="/uk/sosem" className={s.imageLink}>
+            <a href={langPrefix + "/sosem"} className={s.imageLink}>
               <img src="/sosemlogo.webp" alt="Sosem" height={20} />
             </a>
           </li>
