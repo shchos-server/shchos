@@ -6,7 +6,7 @@
 .countdown {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 10px;
   margin: 10px 0;
@@ -39,6 +39,11 @@
     rgba(0, 123, 255, 1) 50%,
     rgba(0, 195, 255, 1) 50%
   );
+
+  @media screen and (max-width: 480px) {
+    width: 65px;
+    height: 90px;
+  }
 }
 
 .target {
