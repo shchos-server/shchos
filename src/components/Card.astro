@@ -4,17 +4,19 @@ const { title, desc, href } = Astro.props;
 const buttonLabel = Astro.currentLocale === "uk" ? "Перейти" : "Open";
 ---
 
-<div class="card" style={{justifyContent: !!href && "space-between"}}>
-  <h2 style={{marginBottom: !href && "10px"}}>{title}</h2>
+<div class="card" style={{ justifyContent: !!href && "space-between" }}>
+  {title === "sosem" ? (
+    <img src="/sosemlogo.webp" height={30} alt="sosem" />
+  ) : (
+    <h2 style={{ marginBottom: !href && "10px" }}>{title}</h2>
+  )}
   <slot />
   {!!desc && <p>{desc}</p>}
-  {
-    !!href && (
-      <a href={href}>
-        <button type="button">{buttonLabel}</button>
-      </a>
-    )
-  }
+  {!!href && (
+    <a href={href} class={title === "sosem" && title}>
+      {buttonLabel}
+    </a>
+  )}
 </div>
 
 <style>
@@ -43,14 +45,32 @@ const buttonLabel = Astro.currentLocale === "uk" ? "Перейти" : "Open";
   }
 
   a {
-    width: 100%;
-  }
-
-  button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     height: 50px;
+    text-align: center;
     background-color: #5865f2;
-    border-radius: 20px;
+    border-radius: 10px;
     color: #fff;
+
+    &:focus {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+
+  .sosem {
+    background: linear-gradient(180deg, #fbea6e 0%, #e59f0b 50%, #fbea6e 100%);
+    background-size: 100% 200%;
+    background-position: top;
+    transition: all 250ms ease-in-out;
+
+    &:hover,
+    &:focus {
+      background-position: bottom;
+      text-shadow: #e59f0b 0 0 5px;
+    }
   }
 </style>

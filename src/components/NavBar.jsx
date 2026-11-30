@@ -19,7 +19,7 @@ export const NavBar = ({ children, locale = "uk" }) => {
           </li>
           <li>
             <a href={langPrefix + "/sosem"} className={`${s.link} ${s.imageLink}`}>
-              <img src="/sosemlogo.webp" alt="Sosem" height={20} />
+              <img src="/sosemlogosmall.webp" alt="Sosem" height={20} />
             </a>
           </li>
         </ul>

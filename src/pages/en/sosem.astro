@@ -1,56 +1,29 @@
 ---
-import { Image } from "astro:assets";
-
-import Layout from "../../layouts/LayoutUK.astro";
-import Copy from "../../assets/copy.svg";
-
-import Card from "../../components/Card.astro";
+import { Countdown } from "../../components/Countdown";
+import Layout from "../../layouts/LayoutEN.astro";
 ---
 
-<Layout>
-  <div class="content">
-    <div class="join-info">
-      <div class="join-java">
-        <h3>Java</h3>
-        <div class="join-field">
-          <p>sosem3.bestmc.fun</p>
-          <button type="button" value="sosem3.bestmc.fun">
-            <Copy />
-          </button>
-        </div>
-      </div>
-      <div class="join-bedrock">
-        <h3>Bedrock</h3>
-        <div class="join-field">
-          <p>sosem3server</p>
-          <button type="button" value="sosem3server">
-            <Copy />
-          </button>
-        </div>
-        <p>
-          Add this <b>gamertag to your Xbox friends</b> and then join the world to
-          play!
-        </p>
-      </div>
-    </div>
-    <h3>Server version: 26.2+</h3>
+<!-- <Layout activeSnow={false}>
+    <h3>Server version: 26.4</h3>
     <div class="cards">
       <Card title="No speedrunning">
-        <p>For example getting full netherite set on the first day of the server</p>
+        <p>
+          For example getting full netherite set on the first day of the server
+        </p>
         <p>
           <b>P.s</b> Nether will be opened in a week after start
         </p>
       </Card>
       <Card title="Share stuff">
         <p>
-          Share stuff with other players especially if you dont need it, remember someone might need it
+          Share stuff with other players especially if you dont need it,
+          remember someone might need it
         </p>
       </Card>
       <Card title="Stay together">
         <p>
-          Live together, for example in one town, <b
-            >preferably in a radius of 100 blocks</b
-          >
+          Live together, for example in one town,{" "}
+          <b>preferably in a radius of 100 blocks</b>
         </p>
       </Card>
       <Card title="Dont Grief">
@@ -58,10 +31,11 @@ import Card from "../../components/Card.astro";
       </Card>
       <Card title="REMEMBER!">
         <p>
-          Cheats that <b
-            >give you an advantage (X-ray, Auto-Mining, etc.) and/or
-            interrupt servers runtime are not permitted!</b
-          >
+          Cheats that{" "}
+          <b>
+            give you an advantage (X-ray, Auto-Mining, etc.) and/or interrupt
+            servers runtime are not permitted!
+          </b>
         </p>
       </Card>
     </div>
@@ -78,9 +52,9 @@ import Card from "../../components/Card.astro";
           <h2>Bluemap</h2>
           <p>Server live map</p>
         </div>
-        <a href="http://srv76.godlike.club:26370/" target="_blank"
-          ><button type="button">Open</button></a
-        >
+        <a href="http://srv76.godlike.club:26370/" target="_blank">
+          <button type="button">Open</button>
+        </a>
       </div>
       <div class="simplevoice">
         <div class="info">
@@ -93,74 +67,202 @@ import Card from "../../components/Card.astro";
           <h2>Simple Voice Chat</h2>
           <p>Proximity voice chat (only on Java Edition!)</p>
         </div>
-        <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank"
-          ><button type="button">Download</button></a
-        >
+        <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank">
+          <button type="button">Download</button>
+        </a>
       </div>
     </div>
+  </div>
+</Layout> -->
+
+<Layout activeSnow={false}>
+  <div class="content">
+    <section class="hero">
+      <Countdown locale={Astro.currentLocale} client:load />
+      <div class="join-info">
+        <div class="join-java">
+          <h3>Java</h3>
+          <button class="join-field" data-value="sosemW.bestmc.fun">
+            sosemW.bestmc.fun
+          </button>
+        </div>
+        <div class="join-bedrock">
+          <h3>Bedrock</h3>
+          <button class="join-field" data-value="sosemWserver">
+            sosemWserver
+          </button>
+          <p>
+            Add this <b>gamertag to your Xbox friends</b> and then join the
+            world to play!
+          </p>
+        </div>
+      </div>
+      <p id="copy-status">Click on the field to copy</p>
+    </section>
+    <!-- <h3>Версія серверу: 26.4+</h3>
+    <div class="cards">
+      <Card title="Без спідрану">
+        <p>Наприклад отримати фулл незерітову броню за перший день серверу</p>
+        <p>
+          <b>P.s</b> Незер буде відкритий через тиждень після початку сервера
+        </p>
+      </Card>
+      <Card title="Ділитесь знахідками">
+        <p>
+          Ділитися знайденими речами, особливо якщо вони вам не потрібні,
+          пам'ятайте що вони можуть бути потрібні іншим
+        </p>
+      </Card>
+      <Card title="Тримайтесь разом">
+        <p>
+          Жити группою разом наприклад в містечку,{" "}
+          <b>бажаний радіус 100 блоків</b>
+        </p>
+      </Card>
+      <Card title="Не гріферіть">
+        <p>Не гріферіть дома інших гравців та не будьте "злодієм"</p>
+      </Card>
+      <Card title="ПАМ'ЯТАЙТЕ!">
+        <p>
+          Чіти які{" "}
+          <b>
+            дают переваги над іншими гравцями (X-ray, Auto-Mining, тощо.) та/або
+            впливають на роботу сервера заборонено
+          </b>
+        </p>
+      </Card>
+    </div>
+    <div class="plugins">
+      <div class="bluemap">
+        <div class="info">
+          <Image
+            src="/bluemap.png"
+            alt="Bluemap Logo"
+            width="100"
+            height="100"
+            style={{ borderRadius: "50px" }}
+          />
+          <h2>Bluemap</h2>
+          <p>Жива мапа серверу</p>
+        </div>
+        <a href="http://srv76.godlike.club:26370/" target="_blank">
+          <button type="button">Перейти</button>
+        </a>
+      </div>
+      <div class="simplevoice">
+        <div class="info">
+          <Image
+            src="/simplevoice.png"
+            alt="Simple Voice Chat Logo"
+            width="100"
+            height="100"
+          />
+          <h2>Simple Voice Chat</h2>
+          <p>Проксіміті-чат (тільки на Java Edition!)</p>
+        </div>
+        <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank">
+          <button type="button">Завантажити</button>
+        </a>
+      </div>
+    </div> -->
   </div>
 </Layout>
 
 <style>
   .content {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
+    flex-direction: column;
     max-width: 100vw;
-    padding: 30px 0;
-    margin: 0 auto;
+    padding: 0;
+    height: 100dvh;
+    /* margin: 0 auto; */
+    background-image:
+      linear-gradient(to right, rgba(47, 48, 58, 0.6), rgba(47, 48, 58, 0.6)),
+      url("/sosembg.webp");
+    background-size: cover;
+  }
+
+  .hero {
+    padding: 20px 0;
   }
 
   .join-info {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    margin: 50px 0;
-    gap: 50px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 20px;
+    padding: 0 20px;
+    box-sizing: border-box;
+
+    @media screen and (max-width: 480px) {
+      flex-direction: column-reverse;
+    }
   }
 
-  h3 {
-    font-size: 28px;
-    text-align: center;
-    color: #fff;
-    margin: 0;
+  .join-java,
+  .join-bedrock {
+    flex: 1;
+    min-width: 0;
   }
 
   .join-field {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 56px;
-    width: 260px;
-    margin: 28px 0;
-    border: 3px solid #ffffff7b;
-    border-radius: 10px;
-    color: #ffffff7b;
-  }
-
-  button {
-    display: flex;
     justify-content: center;
     align-items: center;
-    width: 56px;
+    width: 100%;
     height: 56px;
-    background-color: transparent;
-    border: none;
-    border-left: 2px solid #ffffff7b;
+    box-sizing: border-box;
+    margin: 14px 0;
+    padding: 0 12px;
+    background: transparent;
+    border: 2px solid #ffffff7b;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease;
+
+    p {
+      max-width: 100%;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: inherit;
+    }
+
+    &:focus,
+    &:hover {
+      background-color: #ffffff15;
+      border-color: #fff;
+      outline: none;
+    }
   }
 
-  svg {
-    width: 32px;
-    height: 32px;
-    fill: #ffffff7b;
-  }
+  @media (max-width: 480px) {
+    .join-info {
+      gap: 15px;
+      padding: 0 15px;
+    }
 
-  p {
-    max-width: 200px;
-    margin: 0 auto;
-    font-size: 18px;
-    color: #ffffff7b;
-    text-align: center;
+    .join-field {
+      padding: 0 6px;
+
+      p {
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+    }
   }
 
   .cards {
@@ -213,6 +315,10 @@ import Card from "../../components/Card.astro";
     }
   }
 
+  #copy-status {
+    text-align: center;
+  }
+
   .bluemap {
     background: transparent;
     background: linear-gradient(
@@ -233,15 +339,34 @@ import Card from "../../components/Card.astro";
 </style>
 
 <script>
-  const joinInfo = document.querySelector(".join-info");
+  let copyStatusTimeout: ReturnType<typeof setTimeout> | undefined;
 
-  joinInfo?.addEventListener("click", (e) => {
-    const target = e.target as Element;
-    const button = target?.closest("button");
-    if (!button) {
-      return;
-    }
+  document.querySelectorAll<HTMLElement>(".join-field").forEach((field) => {
+    field.addEventListener("click", async () => {
+      const value = field.textContent?.trim();
+      if (!value) return;
 
-    navigator.clipboard.writeText(button.value);
+      const copyStatus = document.querySelector<HTMLElement>("#copy-status");
+      try {
+        await navigator.clipboard.writeText(value);
+        if (copyStatus) {
+          copyStatus.textContent = "Copied!";
+          clearTimeout(copyStatusTimeout);
+          copyStatusTimeout = setTimeout(() => {
+            copyStatus.textContent = "Click on the field to copy";
+          }, 2000);
+        }
+      } catch (error) {
+        console.error("Failed to copy:", error);
+        if (copyStatus) {
+          copyStatus.textContent =
+            "Error! Try again";
+          copyStatusTimeout = setTimeout(() => {
+            copyStatus.textContent = "Click on the field to copy";
+          }, 2000);
+        }
+      }
+    });
   });
 </script>
+<script src="/snow.js" defer></script>
