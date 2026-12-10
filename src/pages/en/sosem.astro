@@ -78,6 +78,7 @@ import Layout from "../../layouts/LayoutEN.astro";
 <Layout activeSnow={false}>
   <div class="content">
     <section class="hero">
+      <img src="/sosemWlogo.webp" class="main-logo" alt="sosem" />
       <Countdown locale={Astro.currentLocale} client:load />
       <div class="join-info">
         <div class="join-java">
@@ -195,6 +196,12 @@ import Layout from "../../layouts/LayoutEN.astro";
 
   .hero {
     padding: 20px 0;
+  }
+
+  .main-logo {
+    display: block;
+    margin: 0 auto 20px;
+    height: 100px;
   }
 
   .join-info {

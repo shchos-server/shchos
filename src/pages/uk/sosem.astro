@@ -6,6 +6,7 @@ import { Countdown } from "../../components/Countdown";
 <Layout activeSnow={false}>
   <div class="content">
     <section class="hero">
+      <img src="/sosemWlogo.webp" class="main-logo" alt="sosem" />
       <Countdown locale={Astro.currentLocale} client:load />
       <div class="join-info">
         <div class="join-java">
@@ -116,12 +117,19 @@ import { Countdown } from "../../components/Countdown";
 
     @media screen and (min-width: 480px) {
       background-image:
-      linear-gradient(to right, rgba(47, 48, 58, 0.6), rgba(47, 48, 58, 0.6)),
-      url("/sosembg.webp");
+        linear-gradient(to right, rgba(47, 48, 58, 0.6), rgba(47, 48, 58, 0.6)),
+        url("/sosembg.webp");
     }
+  }
 
   .hero {
     padding: 20px 0;
+  }
+
+  .main-logo {
+    display: block;
+    margin: 0 auto 20px;
+    height: 100px;
   }
 
   .join-info {
