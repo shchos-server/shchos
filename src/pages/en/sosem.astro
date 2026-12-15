@@ -1,79 +1,9 @@
 ---
+import Image from "astro/components/Image.astro";
 import { Countdown } from "../../components/Countdown";
 import Layout from "../../layouts/LayoutEN.astro";
+import { MinecraftExplosion } from "../../components/MinecraftExplosion";
 ---
-
-<!-- <Layout activeSnow={false}>
-    <h3>Server version: 26.4</h3>
-    <div class="cards">
-      <Card title="No speedrunning">
-        <p>
-          For example getting full netherite set on the first day of the server
-        </p>
-        <p>
-          <b>P.s</b> Nether will be opened in a week after start
-        </p>
-      </Card>
-      <Card title="Share stuff">
-        <p>
-          Share stuff with other players especially if you dont need it,
-          remember someone might need it
-        </p>
-      </Card>
-      <Card title="Stay together">
-        <p>
-          Live together, for example in one town,{" "}
-          <b>preferably in a radius of 100 blocks</b>
-        </p>
-      </Card>
-      <Card title="Dont Grief">
-        <p>Dont grief other players and keep "good sport"</p>
-      </Card>
-      <Card title="REMEMBER!">
-        <p>
-          Cheats that{" "}
-          <b>
-            give you an advantage (X-ray, Auto-Mining, etc.) and/or interrupt
-            servers runtime are not permitted!
-          </b>
-        </p>
-      </Card>
-    </div>
-    <div class="plugins">
-      <div class="bluemap">
-        <div class="info">
-          <Image
-            src="/bluemap.png"
-            alt="Bluemap Logo"
-            width="100"
-            height="100"
-            style={{ borderRadius: "50px" }}
-          />
-          <h2>Bluemap</h2>
-          <p>Server live map</p>
-        </div>
-        <a href="http://srv76.godlike.club:26370/" target="_blank">
-          <button type="button">Open</button>
-        </a>
-      </div>
-      <div class="simplevoice">
-        <div class="info">
-          <Image
-            src="/simplevoice.png"
-            alt="Simple Voice Chat Logo"
-            width="100"
-            height="100"
-          />
-          <h2>Simple Voice Chat</h2>
-          <p>Proximity voice chat (only on Java Edition!)</p>
-        </div>
-        <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank">
-          <button type="button">Download</button>
-        </a>
-      </div>
-    </div>
-  </div>
-</Layout> -->
 
 <Layout activeSnow={false}>
   <div class="content">
@@ -100,72 +30,97 @@ import Layout from "../../layouts/LayoutEN.astro";
       </div>
       <p id="copy-status">Click on the field to copy</p>
     </section>
-    <!-- <h3>Версія серверу: 26.4+</h3>
-    <div class="cards">
-      <Card title="Без спідрану">
-        <p>Наприклад отримати фулл незерітову броню за перший день серверу</p>
-        <p>
-          <b>P.s</b> Незер буде відкритий через тиждень після початку сервера
+    <section class="griefing">
+      <button
+        type="button"
+        onclick="window.dispatchEvent(new Event('explodeTNT'))"
+        class="griefing-accesibility"
+      >
+        Skip to the content
+      </button>
+      <div class="griefing-content">
+        <h2>GRIEFING IS ALLOWED!</h2>
+        <p class="griefing-desc">
+          For the first time in history of Sosem the server abandonds the "No
+          griefing" rule and griefing becomes completely allowed! Building lag
+          machines and use cheats that impact server's runtime remain banned
         </p>
-      </Card>
-      <Card title="Ділитесь знахідками">
-        <p>
-          Ділитися знайденими речами, особливо якщо вони вам не потрібні,
-          пам'ятайте що вони можуть бути потрібні іншим
-        </p>
-      </Card>
-      <Card title="Тримайтесь разом">
-        <p>
-          Жити группою разом наприклад в містечку,{" "}
-          <b>бажаний радіус 100 блоків</b>
-        </p>
-      </Card>
-      <Card title="Не гріферіть">
-        <p>Не гріферіть дома інших гравців та не будьте "злодієм"</p>
-      </Card>
-      <Card title="ПАМ'ЯТАЙТЕ!">
-        <p>
-          Чіти які{" "}
-          <b>
-            дают переваги над іншими гравцями (X-ray, Auto-Mining, тощо.) та/або
-            впливають на роботу сервера заборонено
-          </b>
-        </p>
-      </Card>
-    </div>
-    <div class="plugins">
-      <div class="bluemap">
-        <div class="info">
-          <Image
-            src="/bluemap.png"
-            alt="Bluemap Logo"
-            width="100"
-            height="100"
-            style={{ borderRadius: "50px" }}
-          />
-          <h2>Bluemap</h2>
-          <p>Жива мапа серверу</p>
-        </div>
-        <a href="http://srv76.godlike.club:26370/" target="_blank">
-          <button type="button">Перейти</button>
-        </a>
       </div>
-      <div class="simplevoice">
-        <div class="info">
-          <Image
-            src="/simplevoice.png"
-            alt="Simple Voice Chat Logo"
-            width="100"
-            height="100"
-          />
-          <h2>Simple Voice Chat</h2>
-          <p>Проксіміті-чат (тільки на Java Edition!)</p>
+      <MinecraftExplosion client:load />
+    </section>
+    <section class="plugins">
+      <h2>Plugins</h2>
+      <div class="plugins-content">
+        <div class="bluemap">
+          <div class="info">
+            <Image
+              src="/bluemap.png"
+              alt="Bluemap Log"
+              width="100"
+              height="100"
+              style={{ borderRadius: "50px" }}
+            />
+            <h2>Bluemap</h2>
+            <p>Live map of the server</p>
+          </div>
+          <a href="#">Unavailable</a>
         </div>
-        <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank">
-          <button type="button">Завантажити</button>
-        </a>
+        <div class="simplevoice">
+          <div class="info">
+            <Image
+              src="/simplevoice.png"
+              alt="Simple Voice Chat Logo"
+              width="100"
+              height="100"
+            />
+            <h2>Simple Voice Chat</h2>
+            <p>Proximity voice chat</p>
+            <p>(only on Java Edition!)</p>
+          </div>
+          <a
+            href="https://modrinth.com/plugin/simple-voice-chat"
+            target="_blank"
+          >
+            Download mod
+          </a>
+        </div>
       </div>
-    </div> -->
+    </section>
+    <footer class="footer">
+      <div class="footer-desc">
+        <h2>Excited?</h2>
+        <p>We're always glad to see you!</p>
+      </div>
+      <div class="join-info">
+        <div class="join-java">
+          <h3>Java</h3>
+          <button class="join-field" data-value="sosemW.bestmc.fun">
+            sosemW.bestmc.fun
+          </button>
+        </div>
+        <div class="join-bedrock">
+          <h3>Bedrock</h3>
+          <button class="join-field" data-value="sosemWserver">
+            sosemWserver
+          </button>
+          <p>
+            Add this <b>gamertag to your Xbox friends</b> and then join the
+            world to play!
+          </p>
+        </div>
+      </div>
+      <h2>Server version: 26.4</h2>
+      <button
+        type="button"
+        class="footer-back"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >
+        Back to top
+      </button>
+      <p class="footer-subtext">
+        Server is made with ❤️ by potato4308 (Фіолетовій)
+      </p>
+    </footer>
   </div>
 </Layout>
 
@@ -178,8 +133,13 @@ import Layout from "../../layouts/LayoutEN.astro";
     width: 100%;
     min-width: 100dvw;
     padding: 0;
-    height: 100dvh;
     /* margin: 0 auto; */
+  }
+
+  .hero {
+    width: 100%;
+    height: calc(100vh - 51px);
+    /* padding: 20px 0; */
     background-image:
       linear-gradient(to right, rgba(47, 48, 58, 0.6), rgba(47, 48, 58, 0.6)),
       url("/sosembgMob.webp");
@@ -189,19 +149,20 @@ import Layout from "../../layouts/LayoutEN.astro";
 
     @media screen and (min-width: 480px) {
       background-image:
-      linear-gradient(to right, rgba(47, 48, 58, 0.6), rgba(47, 48, 58, 0.6)),
-      url("/sosembg.webp");
+        linear-gradient(to right, rgba(47, 48, 58, 0.6), rgba(47, 48, 58, 0.6)),
+        url("/sosembg.webp");
     }
-  }
-
-  .hero {
-    padding: 20px 0;
   }
 
   .main-logo {
     display: block;
-    margin: 0 auto 20px;
-    height: 100px;
+    padding: 20px 0;
+    margin: 0 auto;
+    height: 50px;
+
+    @media screen and (min-width: 480px) {
+      height: 100px;
+    }
   }
 
   .join-info {
@@ -281,52 +242,101 @@ import Layout from "../../layouts/LayoutEN.astro";
     }
   }
 
-  .cards {
+  .griefing {
+    position: relative;
+    width: 100%;
+    height: 576px;
+    overflow: hidden;
+    isolation: isolate;
+
+    border-top: 1px solid #393a3f;
+    border-bottom: 1px solid #393a3f;
+    background-image:
+      linear-gradient(to bottom, #af3b014e, transparent),
+      url("/griefingThumbnail.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .griefing-accesibility {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    z-index: 100;
+
+    &:focus {
+      opacity: 1;
+    }
+  }
+
+  .griefing-content {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 50px;
-    margin: 50px 0;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    height: 100%;
+    max-width: 600px;
+    padding: 120px 80px 0;
+    margin: 0 auto;
+
+    h2 {
+      font-size: 36px;
+    }
+  }
+
+  .griefing-desc {
+    margin: 20px 0 0;
   }
 
   .plugins {
+    padding: 20px 0;
+    text-align: center;
+    h2 {
+      font-size: 36px;
+      padding: 0 0 20px;
+    }
+  }
+
+  .plugins-content {
     display: grid;
     grid-template-columns: 2fr 1fr;
     grid-template-rows: 1fr;
     gap: 50px;
     max-width: 1216px;
-    height: 350px;
     padding: 0 25px;
   }
 
   @media (max-width: 768px) {
-    .plugins {
+    .plugins-content {
       grid-template-columns: 1fr;
       grid-template-rows: auto;
       height: auto;
     }
   }
+
   .bluemap,
   .simplevoice {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 50px;
-    padding: 30px;
+    padding: 40px 10px 10px;
     border: 2px solid #ffffff7b;
     border-radius: 20px;
     text-align: center;
+    image-rendering: pixelated;
 
     a {
-      width: 100%;
-    }
-
-    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 100%;
       height: 50px;
       background-color: #5865f2;
       border: none;
-      border-radius: 20px;
+      border-radius: 10px;
       color: #fff;
     }
   }
@@ -337,11 +347,18 @@ import Layout from "../../layouts/LayoutEN.astro";
 
   .bluemap {
     background: transparent;
-    background: linear-gradient(
-      174deg,
-      rgba(0, 4, 39, 0) 0%,
-      rgba(6, 23, 144, 1) 100%
-    );
+    background:
+      linear-gradient(174deg, rgba(0, 4, 39, 0) 0%, rgba(6, 23, 144, 1) 100%),
+      url("/bluemapbg.webp");
+    background-size: cover;
+
+    a {
+      background-color: #555555;
+    }
+
+    .info {
+      image-rendering: optimizeQuality;
+    }
   }
 
   .simplevoice {
@@ -351,6 +368,31 @@ import Layout from "../../layouts/LayoutEN.astro";
       rgba(0, 4, 39, 0) 0%,
       rgba(209, 209, 209, 1) 100%
     );
+  }
+
+  .footer {
+    text-align: center;
+  }
+
+  .footer-desc {
+    padding: 20px 0;
+  }
+
+  .footer-back {
+    width: 150px;
+    height: 50px;
+    margin: 30px auto 50px;
+    background-color: #5865f2;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+  }
+
+  .footer-subtext {
+    font-size: 12px;
+    text-align: center;
+    padding-bottom: 10px;
+    color: #989898;
   }
 </style>
 
@@ -376,7 +418,7 @@ import Layout from "../../layouts/LayoutEN.astro";
         console.error("Failed to copy:", error);
         if (copyStatus) {
           copyStatus.textContent =
-            "Error! Try again";
+            "Error! Try copying again";
           copyStatusTimeout = setTimeout(() => {
             copyStatus.textContent = "Click on the field to copy";
           }, 2000);
