@@ -13,7 +13,7 @@ export const Countdown = ({ locale }) => {
   const timerTo = uk ? "Таймер до " : "Countdown until ";
   const timerDone = uk ? "СЕРВЕР АКТИВНИЙ ПРЯМО ЗАРАЗ!" : "IT'S ON RIGHT NOW";
 
-  const target = new Date("2026-12-19T16:00:00+00:00").getTime();
+  const target = new Date("2026-12-19T19:00:00+00:00").getTime();
 
   const calculateTime = () => {
     const diff = Math.max(0, target - Date.now());
